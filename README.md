@@ -51,12 +51,14 @@ cd mcp-server
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
+python -m uvicorn main:app --reload
 ```
 
 **Frontend:**
 ```bash
 cd frontend
 npm install
+npm run dev
 ```
 
 ### Step 2 — Launch everything
@@ -104,12 +106,7 @@ SECRET_KEY=your-jwt-secret
 DATABASE_URL=sqlite:///./roadsos.db
 MCP_SERVER_URL=http://localhost:8001
 
-# Frontend
-VITE_API_BASE_URL=http://localhost:8000
-VITE_EMAILJS_SERVICE_ID=your_emailjs_service
-VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template
-VITE_EMAILJS_PUBLIC_KEY=your_emailjs_key
-```
+
 
 > **Note:** Never edit `backend/.env`, `frontend/.env`, or `mcp-server/.env` directly.
 > They are auto-generated from `config.env` every time `start.bat` runs.
