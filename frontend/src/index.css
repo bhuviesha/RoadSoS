@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { background-color: #0B0F1E; color: white; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background-color: #111827; }
+  ::-webkit-scrollbar-thumb { background-color: #1F2C42; border-radius: 9999px; }
+}
+
+@layer components {
+  .btn-primary { @apply bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold py-2.5 px-5 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-secondary { background-color: #1A2236; color: white; @apply font-medium py-2.5 px-5 rounded-lg transition-colors duration-200; }
+  .btn-secondary:hover { background-color: #1F2C42; }
+  .btn-outline { @apply border border-red-600 text-red-400 hover:bg-red-600 hover:text-white font-medium py-2.5 px-5 rounded-lg transition-all duration-200; }
+  .card { background-color: #111827; border: 1px solid #1A2236; @apply rounded-xl; }
+  .input-field { background-color: #1A2236; border: 1px solid #1F2C42; color: white; @apply rounded-lg px-4 py-2.5 w-full focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors duration-200; }
+  .input-field::placeholder { color: #6B8BAE; }
+  .badge-critical { @apply bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-medium px-2 py-0.5 rounded-full; }
+  .badge-medium { @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 text-xs font-medium px-2 py-0.5 rounded-full; }
+  .badge-low { @apply bg-green-500/20 text-green-400 border border-green-500/30 text-xs font-medium px-2 py-0.5 rounded-full; }
+}
+
+.sos-btn-idle { animation: sosIdle 3s ease-in-out infinite; }
+.sos-btn-active { animation: sosActive 0.8s ease-in-out infinite; }
+@keyframes sosIdle {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
+  50% { box-shadow: 0 0 0 20px rgba(220,38,38,0); }
+}
+@keyframes sosActive {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.8), 0 0 60px rgba(220,38,38,0.4); transform: scale(1); }
+  50% { box-shadow: 0 0 0 50px rgba(220,38,38,0), 0 0 60px rgba(220,38,38,0.2); transform: scale(1.03); }
+}
+@keyframes toastIn { from { transform: translateX(100%); opacity:0; } to { transform: translateX(0); opacity:1; } }
+.toast-enter { animation: toastIn 0.3s ease-out forwards; }
+@keyframes slideUp { from { transform: translateY(12px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+/* navy color utilities used by SOSPage / AIAgent */
+.bg-navy-900 { background-color: #0B0F1E; }
+.bg-navy-800 { background-color: #111827; }
+.bg-navy-700 { background-color: #1A2236; }
+.bg-navy-600 { background-color: #1F2C42; }
+.text-navy-500 { color: #4B6180; }
+.text-navy-400 { color: #6B8BAE; }
+.text-navy-300 { color: #8AAAC8; }
+.text-navy-200 { color: #A8C2D8; }
+.border-navy-700 { border-color: #1A2236; }
+.border-navy-600 { border-color: #1F2C42; }
+.border-navy-500 { border-color: #2A3C56; }
+.toast-bg { background: #1A2236; }
